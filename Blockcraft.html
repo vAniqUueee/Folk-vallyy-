@@ -372,7 +372,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center"><b id="pt">Crafting</b><button id="one"
         class="t"
         style="background:#355;color:#fff;border:1px solid #688;border-radius:4px;padding:4px 8px;font-size:12px">Take
-        1: OFF</button><button id="rbb" class="mb" style="padding:3px 8px;font-size:12px;margin:0">Recipe book</button><button id="sbb" class="mb" style="padding:3px 8px;font-size:12px;margin:0">Shop</button><span id="held" style="font-size:12px"></span></div><div id="rbk" style="display:none;max-height:38vh;overflow:auto;background:#0005;border-radius:6px;padding:6px;margin-top:6px"></div>
+        1: OFF</button><button id="rbb" class="mb" style="padding:3px 8px;font-size:12px;margin:0">Recipe book</button><button id="sbb" class="mb" style="padding:3px 8px;font-size:12px;margin:0">Shop</button><button id="crb" class="mb" style="display:none;padding:3px 8px;font-size:12px;margin:0">Creative blocks</button><span id="held" style="font-size:12px"></span></div><div id="rbk" style="display:none;max-height:38vh;overflow:auto;background:#0005;border-radius:6px;padding:6px;margin-top:6px"></div>
     <div class="row" id="cr">
       <div class="g3" id="cg"></div><span style="font-size:24px">→</span>
       <div id="co"></div>
@@ -385,7 +385,7 @@
       <div style="text-align:center;font-size:11px">Output<div id="f2"></div>
       </div>
     </div>
-    <div id="fi" style="text-align:center;font-size:12px;margin-top:4px"></div><div class="row" id="av" style="display:none"><div id="a0"></div><button class="mb" id="arb">Reroll enchant (coal)</button></div><div id="ai" style="display:none;text-align:center;font-size:12px;margin-top:4px"></div><div id="cs" class="g3" style="display:none;margin:8px auto 0;width:fit-content"></div><div id="sh" style="display:none"></div>
+    <div id="fi" style="text-align:center;font-size:12px;margin-top:4px"></div><div class="row" id="av" style="display:none"><div id="a0"></div><button class="mb" id="arb">Reroll enchant (coal)</button></div><div id="ai" style="display:none;text-align:center;font-size:12px;margin-top:4px"></div><div id="cs" class="g3" style="display:none;margin:8px auto 0;width:fit-content"></div><div id="sh" style="display:none"></div><div id="cb" style="display:none;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:8px;max-height:40vh;overflow:auto"></div>
     <div class="row"><span style="font-size:11px">Off-hand (totem only)</span>
       <div id="oh"></div>
     </div>
@@ -403,13 +403,13 @@
   <div class="btn t" id="bR" style="right:24px;bottom:110px">R</div>
   <div class="btn t" id="bJ" style="right:24px;bottom:34px;width:56px;height:56px;font-size:13px">JUMP</div>
   <div class="btn t" id="bI" style="right:16px;top:60px;width:50px;height:50px;font-size:13px">INV</div>
-  <div class="btn t" id="bM" style="right:74px;top:60px;width:50px;height:50px;font-size:20px">☰</div><div class="btn t" id="bS" style="right:132px;top:60px;width:50px;height:50px;font-size:13px">SHOP</div>
+  <div class="btn t" id="bM" style="right:74px;top:60px;width:50px;height:50px;font-size:20px">☰</div><div class="btn t" id="bS" style="right:132px;top:60px;width:50px;height:50px;font-size:13px">SHOP</div><div class="btn t" id="bD" style="right:100px;bottom:146px;width:56px;height:56px;font-size:13px;visibility:hidden">DOWN</div>
   <div id="ov">
     <div id="mm">
       <h1>BitCraft</h1>
-      <p>3000×3000 world, deep caves, zombies, skeletons and rare Blasters that drop totems. <b>If you die, the world is
+      <p>3200×3200 world, deep caves, zombies, skeletons and rare Blasters that drop totems. <b>If you die, the world is
           deleted.</b> Save from the pause menu (☰ on touch, Esc on PC).</p>
-      <input id="wn" placeholder="World name"><button class="mb" id="nw">Create new world</button><button class="mb"
+      <button class="mb" id="nw">Create new world</button><button class="mb" id="mpb">Multiplayer</button><button class="mb"
         id="st1">Controls &amp; settings</button><button class="mb" onclick="fs()">⛶ Fullscreen</button>
       <div id="wl"></div>
       <p><b>PC:</b> WASD · Space jump/swim · Shift sprint · Mouse look · Left click break/attack · Right click
@@ -422,7 +422,7 @@
         settings</button><button class="mb" onclick="fs()">⛶ Fullscreen</button>
       <p>The world also autosaves every 90 seconds.</p>
     </div>
-    <div id="stp" style="display:none">
+    <style>#mu,#mn,#mr{padding:8px;border-radius:6px;border:1px solid #688;background:#123;color:#fff;font-size:15px;margin:3px}</style><div id="mp" style="display:none"><h1>Multiplayer</h1><p>Join a BitCraft server. Run <b>server.js</b> and paste its address: <b>wss://…</b> for a hosted server, <b>ws://localhost:8080</b> for your own computer. Multiplayer only works when this game is hosted on your own site (for example GitHub Pages), not inside the Claude preview.</p><input id="mu" placeholder="wss://your-server.onrender.com" style="width:min(380px,90vw)"><br><input id="mn" placeholder="Your name"><input id="mr" placeholder="Room (default: main)"><br><button class="mb" id="mgo">Connect</button><button class="mb" id="mbk">Back</button><p id="ms"></p></div><div id="cw" style="display:none"><h1>New world</h1><input id="wn" placeholder="World name"><p><b>Game mode</b></p><div><button class="mb" id="mS" style="background:#2a7">Survival</button><button class="mb" id="mC">Creative</button></div><p id="md"></p><button class="mb" id="cwc">Create world</button><button class="mb" id="cwb">Back</button></div><div id="stp" style="display:none">
       <h1>Controls</h1>
       <p>Click a binding, then press a key or mouse button (Esc cancels).</p>
       <div id="kbl" style="width:min(420px,92vw)"></div><button class="mb" id="krst">Reset keybinds</button>
@@ -444,7 +444,7 @@
   </div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    const W = 3000, D = 3000, H = 112, CS = 16, WL = 73, RD = 5, MX = (W - 1) >> 4, $ = id => document.getElementById(id); let SO = 0;
+    const W=3200,D=3200, H = 112, CS = 16, WL = 73, RD = 5, MX = (W - 1) >> 4, $ = id => document.getElementById(id); let SO = 0;
     const touchMode = 'ontouchstart' in window || navigator.maxTouchPoints > 0; if (touchMode) document.body.classList.add('touch');
     // ---- items & recipes
     const IT = {
@@ -508,12 +508,12 @@ const pdesc=p=>p?[p.a && 'Armor x' + p.a, p.s && 'Mining x' + p.s, p.d && 'Damag
     function chunk(cx, cz) {const k = cx * 256 + cz; let c = CH.get(k); if (!c) {c = gen(cx, cz); CH.set(k, c)} return c}
     function get(x, y, z) {if (y < 0) return 3; if (y >= H) return 0; if (x < 0 || z < 0 || x >= W || z >= D) return 3; return chunk(x >> 4, z >> 4)[(y * 16 + (z & 15)) * 16 + (x & 15)]}
     const NB = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-    function setb(x, y, z, v, nf) {chunk(x >> 4, z >> 4)[(y * 16 + (z & 15)) * 16 + (x & 15)] = v; MOD.add((x >> 4) * 256 + (z >> 4)); dirty(x, z); if (!v && !nf) {for (const n of NB) wact(x + n[0], y + n[1], z + n[2])} }
+    function setb(x, y, z, v, nf) {chunk(x >> 4, z >> 4)[(y * 16 + (z & 15)) * 16 + (x & 15)] = v; MOD.add((x >> 4) * 256 + (z >> 4)); dirty(x,z);if(mp&&nf!==2&&!mpra)mpSend({t:'b',x,y,z,v});if(!v&&!nf) {for (const n of NB) wact(x + n[0], y + n[1], z + n[2])} }
     function wtick() {
       const q = WQ.splice(0, 1200); for (let i = 0; i < q.length; i += 3) {
         const x = q[i], y = q[i + 1], z = q[i + 2], id = get(x, y, z), L = wlv(id); if (!L) continue; const b = get(x, y - 1, z);
-        if (b == 0) {setb(x, y - 1, z, 107, 1); wact(x, y - 1, z); continue}
-        if (L > 1 && (sol(b) || b == 14)) for (let f = 0; f < 6; f++) {if (f == 2 || f == 3) continue; const n = NB[f], nx = x + n[0], nz = z + n[2], nb = get(nx, y, nz), nl = wlv(nb); if (nb == 0 || (nl && nb != 14 && nl < L - 1)) {setb(nx, y, nz, 100 + L - 1, 1); wact(nx, y, nz)} }
+        if (b == 0) {setb(x,y-1,z,107,2); wact(x, y - 1, z); continue}
+        if (L > 1 && (sol(b) || b == 14)) for (let f = 0; f < 6; f++) {if (f == 2 || f == 3) continue; const n = NB[f], nx = x + n[0], nz = z + n[2], nb = get(nx, y, nz), nl = wlv(nb); if (nb == 0 || (nl && nb != 14 && nl < L - 1)) {setb(nx,y,nz,100+L-1,2); wact(nx, y, nz)} }
       }
     }
     // ---- procedural block textures (texture atlas)
@@ -618,7 +618,7 @@ const ICON={};for(const k in TX){if(k>100)continue;const ti=+k==1?TX[k][0]:(TX[k
     }
     function ui() {
       const hb = $('hot'); hb.innerHTML = ''; for (let i = 0; i < 9; i++)hb.append(slot(inv, i, 'hot')); $('off').innerHTML = ''; $('off').append(slot(OFF, 0, 'off'));
-      if (!invOpen) return; $('oh').innerHTML = ''; $('oh').append(slot(OFF, 0, 'off')); const am = $('am'); am.innerHTML = ''; for (let i = 0; i < 4; i++) {const sl = slot(ARM, i, 'n'); if (!ARM[i]) sl.innerHTML = '<span style="opacity:.5">' + ['Head', 'Chest', 'Legs', 'Feet'][i] + '</span>'; am.append(sl)} $('ar').textContent = 'Defense ' + defTotal() + ' (' + Math.round(reduc() * 100) + '% less damage)'; $('cr').style.display = invOpen == 1 ? 'flex' : 'none'; $('fr').style.display = invOpen == 2 ? 'flex' : 'none'; $('fi').style.display = invOpen == 2 ? 'block' : 'none'; $('pt').textContent=invOpen==1?'Crafting (3×3)':invOpen==2?'Furnace':invOpen==3?'Anvil':invOpen==4?'Chest':'Shop';$('av').style.display=invOpen==3?'flex':'none';$('ai').style.display=invOpen==3?'block':'none';$('cs').style.display=invOpen==4?'grid':'none';$('sh').style.display=invOpen==5?'block':'none';
+      if (!invOpen) return; $('oh').innerHTML = ''; $('oh').append(slot(OFF, 0, 'off')); const am = $('am'); am.innerHTML = ''; for (let i = 0; i < 4; i++) {const sl = slot(ARM, i, 'n'); if (!ARM[i]) sl.innerHTML = '<span style="opacity:.5">' + ['Head', 'Chest', 'Legs', 'Feet'][i] + '</span>'; am.append(sl)} $('ar').textContent = 'Defense ' + defTotal() + ' (' + Math.round(reduc() * 100) + '% less damage)'; $('cr').style.display = invOpen == 1 ? 'flex' : 'none'; $('fr').style.display = invOpen == 2 ? 'flex' : 'none'; $('fi').style.display = invOpen == 2 ? 'block' : 'none'; $('pt').textContent=invOpen==1?'Crafting (3×3)':invOpen==2?'Furnace':invOpen==3?'Anvil':invOpen==4?'Chest':invOpen==5?'Shop':'Creative blocks';$('av').style.display=invOpen==3?'flex':'none';$('ai').style.display=invOpen==3?'block':'none';$('cs').style.display=invOpen==4?'grid':'none';$('sh').style.display=invOpen==5?'block':'none';$('crb').style.display=creative?'inline-block':'none';$('cb').style.display=invOpen==6?'grid':'none';
       const g = $('grid'); g.innerHTML = ''; for (let i = 0; i < 36; i++)g.append(slot(inv, i, 'n')); $('held').textContent = curs ? 'Holding: ' + nm(curs) + ' x' + curs.n : '';
       if (invOpen == 1) {
         const q = $('cg'); q.innerHTML = ''; for (let i = 0; i < 9; i++)q.append(slot(cg, i, 'n')); const r = match(); if (r) {if (pk != r.o || !pp) {pk = r.o; pp=rollSeed(IT[r.o].arm!=null,r.o)} } else pk = 0;
@@ -627,7 +627,7 @@ const ICON={};for(const k in TX){if(k>100)continue;const ti=+k==1?TX[k][0]:(TX[k
           for (let i = 0; i < 9; i++) {const s = cg[i]; if (s && --s.n <= 0) cg[i] = null} if (curs) curs.n += x.n; else curs = {...x}; if(x.p)toast('Enchanted: '+nm(x));CNT[x.id]=(CNT[x.id]||0)+1;pp=null;ui()
         }; $('co').innerHTML = ''; $('co').append(o)
       }
-      else if(invOpen==4){const q=$('cs');q.innerHTML='';const a=CHEST[ck];if(a)for(let i=0;i<9;i++)q.append(slot(a,i,'n'))}else if(invOpen==5){}else if(invOpen==3){const s=ANV[0],q=$('a0');q.innerHTML='';q.append(slot(ANV,0,'n'));const cost=2+Math.min(10,(s&&s.rr)||0);$('ai').textContent=s?(nm(s)+(s.p?' — '+pdesc(s.p):'')+' · Reroll cost: '+cost+' coal (you have '+invCount(21)+')'):'Place a tool or armor piece in the slot. Each reroll costs coal, and costs more every time.';$('arb').disabled=!s}else{const f=FUR[fk]; for (let i = 0; i < 3; i++) {const q = $('f' + i); q.innerHTML = ''; q.append(slot(f.s, i, i == 2 ? 'out' : 'n'))} $('fi').textContent = f.burn > 0 ? '🔥 Smelting… ' + Math.ceil(f.burn) + 's of fuel left' : 'Input: ores, sand, dirt, cobble, pork · Fuel: coal or wood'}
+      else if(invOpen==4){const q=$('cs');q.innerHTML='';const a=CHEST[ck];if(a)for(let i=0;i<9;i++)q.append(slot(a,i,'n'))}else if(invOpen==5||invOpen==6){}else if(invOpen==3){const s=ANV[0],q=$('a0');q.innerHTML='';q.append(slot(ANV,0,'n'));const cost=2+Math.min(10,(s&&s.rr)||0);$('ai').textContent=s?(nm(s)+(s.p?' — '+pdesc(s.p):'')+' · Reroll cost: '+cost+' coal (you have '+invCount(21)+')'):'Place a tool or armor piece in the slot. Each reroll costs coal, and costs more every time.';$('arb').disabled=!s}else{const f=FUR[fk]; for (let i = 0; i < 3; i++) {const q = $('f' + i); q.innerHTML = ''; q.append(slot(f.s, i, i == 2 ? 'out' : 'n'))} $('fi').textContent = f.burn > 0 ? '🔥 Smelting… ' + Math.ceil(f.burn) + 's of fuel left' : 'Input: ores, sand, dirt, cobble, pork · Fuel: coal or wood'}
     }
     function open(m) {
       if (m && document.pointerLockElement) document.exitPointerLock();
@@ -642,35 +642,35 @@ const ICON={};for(const k in TX){if(k>100)continue;const ti=+k==1?TX[k][0]:(TX[k
       }
     }
     let tt; function toast(m) {const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => t.style.display = 'none', 2200)}
-    const CHEST={};let PORT=[],coins=0,ck='',shTab=0,shs=0;
+    const CHEST={};let mp=false,mpra=false,ws=null,myId=0,flying=false,lastJ=0,dwn=false,creative=false,PORT=[],coins=0,ck='',shTab=0,shs=0;
 function lootFor(x,y,z){let q=(((x*73856093)^(y*19349663)^(z*83492791))+SO)>>>0;const rn=()=>{q=(q+0x6D2B79F5)>>>0;let t=q;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
  const sl=Array(9).fill(null),put=it=>{let i=rn()*9|0,k=0;while(sl[i]&&k++<9)i=(i+1)%9;sl[i]=it};
  put({id:23,n:1+(rn()*6|0)});put({id:26,n:1+(rn()*7|0)});const ga=rn();if(ga>.3)put({id:34,n:ga>.75?2:1});
  if(rn()<.5)put({id:38,n:1,p:PRE.find(p=>p.n=='Savage')});if(rn()<.06)put({id:38,n:1,p:PRE.find(p=>p.n=='Godly')});return sl}
 function tH(x,z){return Math.floor(64+vn(x/45,z/45)*20+vn(x/14,z/14)*5+vn(x/5,z/5)*1.5)}
 function isTree(x,z){const lx=x&15,lz=z&15;return lx>1&&lx<14&&lz>1&&lz<14&&tH(x,z)>WL+1&&h(x*3.3,z*7.7)>.985}
-function genPortals(){const out=[],cells=[];for(let i=0;i<47;i++)for(let j=0;j<47;j++)cells.push([i,j,h(i*13.7+1.1,j*7.3+SO*.01)]);cells.sort((a,b)=>a[2]-b[2]);
- for(const[i,j]of cells){if(out.length>=7)break;if(h(i*91.7+5,j*57.3+SO*.02)>=.02)continue;
+function genPortals(){const out=[],cells=[],N=Math.floor(W/64),cc=N>>1;for(let i=0;i<N;i++)for(let j=0;j<N;j++)cells.push([i,j,h(i*13.7+1.1,j*7.3+SO*.01)]);cells.sort((a,b)=>a[2]-b[2]);
+ for(const[i,j]of cells){if(h(i*91.7+5,j*57.3+SO*.02)>=.35)continue;
+  if(Math.max(Math.abs(i-cc),Math.abs(j-cc))<2||out.some(p=>Math.max(Math.abs(p.ci-i),Math.abs(p.cj-j))<3))continue;
   for(let t=0;t<40;t++){const x0=i*64+8+Math.floor(h(i+t*.37,j*3.7+t)*40),z0=j*64+8+Math.floor(h(j+t*.53,i*5.1+t)*40);
-   if(Math.hypot(x0-W/2,z0-D/2)<200||out.some(p=>Math.hypot(p.x-x0,p.z-z0)<450))break;
-   let mn=999,mx=0,ok=true;
-   for(let x=x0-5;x<=x0+10&&ok;x++)for(let z=z0-5;z<=z0+7;z++){if(x<2||z<2||x>=W-2||z>=D-2||isTree(x,z)){ok=false;break}if(x>=x0-2&&x<=x0+7&&z>=z0-2&&z<=z0+4){const g=tH(x,z);mn=Math.min(mn,g);mx=Math.max(mx,g)}}
-   if(ok&&mn>WL+2&&mx-mn<=3){out.push({x:x0,z:z0,y:mx});break}}}
+   let mn=999,mx=0,rmn=999,rmx=0,ok=true;
+   for(let x=x0-5;x<=x0+10&&ok;x++)for(let z=z0-5;z<=z0+7;z++){if(isTree(x,z)){ok=false;break}const gh=tH(x,z);rmn=Math.min(rmn,gh);rmx=Math.max(rmx,gh);if(x>=x0-2&&x<=x0+7&&z>=z0-2&&z<=z0+4){const g=tH(x,z);mn=Math.min(mn,g);mx=Math.max(mx,g)}}
+   if(ok&&mn>WL+2&&mx-mn<=1&&rmx<=mx+1&&rmn>WL+1){out.push({x:x0,z:z0,y:mx,ci:i,cj:j});break}}}
  return out}
 function buildPortal(c,cx,cz,p){const gy=p.y;for(let wx=Math.max(p.x-1,cx*16);wx<=Math.min(p.x+6,cx*16+15);wx++)for(let wz=Math.max(p.z-1,cz*16);wz<=Math.min(p.z+3,cz*16+15);wz++){
-  const lx=wx&15,lz=wz&15,hg=tH(wx,wz),I=y=>(y*16+lz)*16+lx;for(let y=hg+1;y<gy;y++)c[I(y)]=3;c[I(gy)]=h(wx*7.1,wz*13.3)<.7?51:4;for(let y=gy+1;y<gy+9;y++)c[I(y)]=0;
+  const lx=wx&15,lz=wz&15,hg=tH(wx,wz),I=y=>(y*16+lz)*16+lx;for(let y=Math.max(1,hg-4);y<gy;y++)c[I(y)]=3;c[I(gy)]=h(wx*7.1,wz*13.3)<.7?51:4;for(let y=gy+1;y<gy+9;y++)c[I(y)]=0;
   const rx=wx-p.x,rz=wz-p.z;
   if(rz==0&&rx>=0&&rx<=3){for(let ry=0;ry<=4;ry++)if((rx==0||rx==3||ry==0||ry==4)&&h(wx*3.7+ry*17,wz+SO*.1)<(ry==0?.9:.65))c[I(gy+1+ry)]=18}
   else if(rx==5&&rz==1){c[I(gy+1)]=19;const key=wx+','+(gy+1)+','+wz;if(!CHEST[key])CHEST[key]=lootFor(wx,gy+1,wz)}
   else if(h(wx*5.3,wz*9.1)<.1)c[I(gy+1)]=4}}
-const PRICE={1:1,2:1,3:2,4:1,5:4,6:1,7:2,8:1,9:8,10:15,11:30,12:80,15:20,16:2,17:12,18:60,19:12,20:1,21:5,22:12,23:30,24:80,25:4,26:8,27:1,29:6,34:250,37:6,50:4,51:4,52:3,53:4,54:3,55:20,56:100,57:270,58:720,59:120};
+const PRICE={1:1,2:1,3:2,4:1,5:4,6:1,7:2,8:1,9:8,10:15,11:30,12:80,15:20,16:2,17:12,18:60,19:12,20:1,21:5,22:12,23:30,24:80,25:4,26:8,27:1,29:6,34:250,37:6,50:4,51:4,52:3,53:4,54:3,55:20,56:100,57:270,58:720,59:120,28:3000};
 {const MP=[2,1,12,80];TN.forEach((t,i)=>{PRICE[30+i]=MP[i]*3+2;PRICE[40+i]=MP[i]*2+1});PRICE[38]=92;AM.forEach((m,t)=>AN.forEach((n,sl)=>PRICE[60+t*4+sl]=[12,30,80][t]*[5,8,7,4][sl]))}
 const room=id=>inv.some(q=>!q||(q.id==id&&q.n<64&&!IT[id].tool));
-function buy(id,n){const c=PRICE[id]*n;if(coins<c){toast('Not enough coins');return}if(!room(id)){toast('Inventory full');return}coins-=c;add(id,n);ui();renderShop()}
+function buy(id,n){const c=creative?0:PRICE[id]*n;if(coins<c){toast('Not enough coins');return}if(!room(id)){toast('Inventory full');return}coins-=c;add(id,n);ui();renderShop()}
 function sell(i,all){const q=inv[i];if(!q||!PRICE[q.id])return;const n=all?q.n:1,g=Math.max(1,Math.floor(PRICE[q.id]*.5))*n;coins+=g;q.n-=n;if(q.n<=0)inv[i]=null;toast('Sold for '+g+' coins');ui();renderShop()}
 function renderShop(){const b=$('sh');b.innerHTML='';const top=document.createElement('div');top.style.cssText='display:flex;gap:6px;align-items:center;margin:6px 0';
  const mk=(t,f,on)=>{const e=document.createElement('button');e.className='mb';e.style.cssText='margin:0;padding:4px 10px;font-size:13px'+(on?';background:#2a7':'');e.textContent=t;e.onclick=f;return e};
- const cn=document.createElement('b');cn.textContent='Coins: '+coins;top.append(mk('Buy',()=>{shTab=0;shs=0;renderShop()},shTab==0),mk('Sell',()=>{shTab=1;shs=0;renderShop()},shTab==1),cn);b.append(top);
+ const cn=document.createElement('b');cn.textContent='Coins: '+(creative?'∞':coins);top.append(mk('Buy',()=>{shTab=0;shs=0;renderShop()},shTab==0),mk('Sell',()=>{shTab=1;shs=0;renderShop()},shTab==1),cn);b.append(top);
  const L=document.createElement('div');L.style.cssText='max-height:32vh;overflow:auto';
  const row=(id,label,btns)=>{const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:6px;margin:3px 0;font-size:12px;text-align:left';const sw=document.createElement('div');sw.style.cssText='width:20px;height:20px;flex:none;background:'+IT[id].c;if(ICON[id]){sw.style.backgroundImage='url('+ICON[id]+')';sw.style.backgroundSize='100% 100%';sw.style.imageRendering='pixelated'}
   const t=document.createElement('span');t.style.flex='1';t.textContent=label;r.append(sw,t);btns.forEach(x=>r.append(mk(x[0],x[1])));return r};
@@ -679,6 +679,13 @@ function renderShop(){const b=$('sh');b.innerHTML='';const top=document.createEl
  b.append(L);L.scrollTop=shs;L.onscroll=()=>{shs=L.scrollTop};
  const n=document.createElement('div');n.style.cssText='font-size:11px;opacity:.7;margin-top:4px';n.textContent='Bought items are plain (no enchants). Enchants only come from crafting, chests or the anvil. Sell price = half the buy price.';b.append(n)}
 $('sbb').onclick=()=>{open(invOpen==5?1:5);if(invOpen==5)renderShop()};
+function renderCB(){const g=$('cb');g.innerHTML='';const GP=PRE.find(p=>p.n=='Godly'),GA=APRE.find(p=>p.n=='Godly');
+ const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i).filter(i=>IT[i]);
+ const secs=[['Blocks',[...range(1,19),...range(50,59)]],['Items, food & totem',[...range(20,29),34,37]],['Tools (Godly enchant)',[30,31,32,33,38,40,41,42,43]],['Armor (Godly enchant)',range(60,71)]];
+ for(const[t,ids]of secs){const hd=document.createElement('div');hd.style.cssText='grid-column:1/-1;font-size:12px;text-align:left;opacity:.8;margin-top:4px';hd.textContent=t;g.append(hd);
+  ids.forEach(id=>{const tool=IT[id].tool,p=tool?(IT[id].arm!=null?GA:GP):undefined,e=el({id,n:1,p});e.onpointerdown=ev=>{ev.stopPropagation();add(id,tool?1:64,p);ui()};g.append(e)})}}
+function jumpPress(){const n=performance.now();if(creative&&n-lastJ<300){flying=!flying;lastJ=0;toast(flying?'Flying on - jump = up, '+kname(KB.sprint)+' = down (double-tap jump to stop)':'Flying off')}else lastJ=n}
+$('crb').onclick=()=>{open(invOpen==6?1:6);if(invOpen==6)renderCB()};
 const ANV=[null],invCount=id=>inv.reduce((a,s)=>a+(s&&s.id==id?s.n:0),0);
 function invTake(id,n){for(let i=0;i<36&&n>0;i++){const s=inv[i];if(s&&s.id==id){const k=Math.min(n,s.n);s.n-=k;n-=k;if(!s.n)inv[i]=null}}}
 $('arb').onpointerdown=e=>e.stopPropagation();
@@ -699,39 +706,76 @@ $('one').onpointerdown=e=>{e.stopPropagation(); oneMode ^= 1; $('one').textConte
     const rle = c => {const o = []; let v = c[0], n = 1; for (let i = 1; i < c.length; i++) {if (c[i] == v) n++; else {o.push(v, n); v = c[i]; n = 1} } o.push(v, n); return o};
     const unrle = o => {const c = new Uint8Array(16 * H * 16); let p = 0; for (let i = 0; i < o.length; i += 2) {c.fill(o[i], p, p + o[i + 1]); p += o[i + 1]} return c};
     const ixr = () => {try {return JSON.parse(localStorage.getItem('bc_ix') || '[]')} catch (e) {return []} };
-    function saveWorld(q) {
+    function saveWorld(q){if(mp){if(!q)toast('Multiplayer worlds are saved by the server');return true}
       try {
-        const ch = {}; MOD.forEach(k => ch[k] = rle(CH.get(k))); localStorage.setItem('bc_w_' + curW, JSON.stringify({so: SO, T, hp, fd, P: {x: P.x, y: P.y, z: P.z, yaw: P.yaw, pitch: P.pitch}, inv, arm: ARM, off: OFF[0], cur,fur:FUR,cnt:CNT,sap:SAP,coins,chest:CHEST,ch}));
-        const ix = ixr(), e = ix.find(w => w.id == curW); if (e) e.t = Date.now(); else ix.push({id: curW, n: wname, t: Date.now()}); localStorage.setItem('bc_ix', JSON.stringify(ix)); toast(q ? 'Autosaved' : 'World saved'); return true
+        const ch = {}; MOD.forEach(k => ch[k] = rle(CH.get(k))); localStorage.setItem('bc_w_' + curW, JSON.stringify({so: SO, T, hp, fd, P: {x: P.x, y: P.y, z: P.z, yaw: P.yaw, pitch: P.pitch}, inv, arm: ARM, off: OFF[0], cur,fur:FUR,cnt:CNT,sap:SAP,coins,chest:CHEST,mode:creative?'c':'s',ch}));
+        const ix = ixr(), e = ix.find(w => w.id == curW); if (e) e.t = Date.now(); else ix.push({id:curW,n:wname,m:creative?'c':'s',t:Date.now()}); localStorage.setItem('bc_ix', JSON.stringify(ix)); toast(q ? 'Autosaved' : 'World saved'); return true
       } catch (e) {toast('Save failed (storage full or blocked)'); return false}
     }
     function delWorld(id) {try {localStorage.removeItem('bc_w_' + id); localStorage.setItem('bc_ix', JSON.stringify(ixr().filter(w => w.id != id)))} catch (e) { } }
-    function startWorld(id, name) {
-      curW = id; wname = name; let d = null; try {d = JSON.parse(localStorage.getItem('bc_w_' + id))} catch (e) { }
-      SO = d ? d.so : Math.floor(Math.random() * 3000); CH.clear(); MOD.clear(); WQ.length=0;SAP.length=0;coins=0;for(const k in CHEST)delete CHEST[k];PORT=genPortals();for(const k in CNT)delete CNT[k];for(const k in meshes) {scene.remove(meshes[k]); meshes[k].geometry.dispose(); delete meshes[k]}
+    function startWorld(id,name,mode){curW=id;wname=name; let d = null; try {d = JSON.parse(localStorage.getItem('bc_w_' + id))} catch (e) { }
+      creative=d?d.mode=='c':mode=='c';flying=false;SO=d?d.so:Math.floor(Math.random()*3000); CH.clear(); MOD.clear(); WQ.length=0;SAP.length=0;coins=0;for(const k in CHEST)delete CHEST[k];PORT=genPortals();for(const k in CNT)delete CNT[k];for(const k in meshes) {scene.remove(meshes[k]); meshes[k].geometry.dispose(); delete meshes[k]}
       if (d) {T = d.T; hp = d.hp; fd = d.fd; Object.assign(P, d.P); inv.fill(null); ARM.fill(null); (d.arm || []).forEach((s, i) => ARM[i] = s); d.inv.forEach((s, i) => inv[i] = s); OFF[0]=d.off||null;Object.assign(CNT,d.cnt||{});Object.assign(CHEST,d.chest||{});coins=d.coins||0;(d.sap||[]).forEach(q=>SAP.push(q)); cur = d.cur || 0; for (const k in d.fur || {}) FUR[k] = d.fur[k]; for (const k in d.ch) {CH.set(+k, unrle(d.ch[k])); MOD.add(+k)} } else spawn();
       inGame = true; playing = true; $('ov').style.display = 'none'; ui(); if (!touchMode) cv.requestPointerLock(); if (!d) saveWorld(1)
     }
     function renderWL() {
       const w = $('wl'); w.innerHTML = ''; const ix = ixr(); if (!ix.length) w.textContent = 'No saved worlds yet.';
       ix.forEach(e => {
-        const r = document.createElement('div'); r.className = 'wr'; const s = document.createElement('span'); s.textContent = e.n + ' — ' + new Date(e.t).toLocaleDateString(); r.append(s);
+        const r = document.createElement('div'); r.className = 'wr'; const s = document.createElement('span'); s.textContent=e.n+(e.m=='c'?' [Creative]':' [Survival]')+' — '+new Date(e.t).toLocaleDateString(); r.append(s);
         const p = document.createElement('button'); p.className = 'mb'; p.textContent = 'Play'; p.onclick = () => startWorld(e.id, e.n); const d = document.createElement('button'); d.className = 'mb'; d.textContent = 'Delete';
         d.onclick = () => {if (d.dataset.c) {delWorld(e.id); renderWL()} else {d.dataset.c = 1; d.textContent = 'Sure?'} }; r.append(p, d); w.append(r)
       })
     }
-    $('nw').onclick = () => startWorld('w' + Date.now().toString(36), $('wn').value.trim() || 'World ' + (ixr().length + 1)); renderWL();
+    // ---- multiplayer (client)
+const RP={};let mpt=0,mpCfg=null;
+const mpSend=o=>{if(ws&&ws.readyState==1)ws.send(JSON.stringify(o))};
+function nameTex(n){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,256,64);g.fillStyle='#fff';g.font='bold 30px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(n,128,34);return new THREE.CanvasTexture(c)}
+function addRP(p){if(RP[p.id])return;const g=new THREE.Group(),col=new THREE.Color().setHSL((p.id*.137)%1,.6,.5);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.6,1.1,.4),new THREE.MeshBasicMaterial({color:col}));body.position.y=.55;
+ const head=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),new THREE.MeshBasicMaterial({color:0xe8c9a0}));head.position.y=1.35;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:nameTex(p.name||'Player'),fog:false}));sp.scale.set(2,.5,1);sp.position.y=2.1;
+ g.add(body,head,sp);scene.add(g);g.position.set(p.x,p.y,p.z);RP[p.id]={g,name:p.name,x:p.x,y:p.y,z:p.z,yaw:p.yaw||0,tx:p.x,ty:p.y,tz:p.z,tyaw:p.yaw||0}}
+function rmRP(id){const r=RP[id];if(!r)return;scene.remove(r.g);delete RP[id]}
+function mpMsg(m){if(m.t=='join'){addRP(m.p);toast(m.p.name+' joined')}else if(m.t=='leave'){if(RP[m.id])toast(RP[m.id].name+' left');rmRP(m.id)}
+ else if(m.t=='p'){const r=RP[m.id];if(r){r.tx=m.x;r.ty=m.y;r.tz=m.z;r.tyaw=m.yaw}}
+ else if(m.t=='b'){mpra=true;setb(m.x,m.y,m.z,m.v);mpra=false}}
+function mpTick(dt){if(!mp)return;if((mpt+=dt)>.1){mpt=0;mpSend({t:'p',x:+P.x.toFixed(2),y:+P.y.toFixed(2),z:+P.z.toFixed(2),yaw:+P.yaw.toFixed(2)})}}
+function rpTick(dt){for(const id in RP){const r=RP[id],k=Math.min(1,dt*12);r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;r.z+=(r.tz-r.z)*k;r.yaw+=(r.tyaw-r.yaw)*k;r.g.position.set(r.x,r.y,r.z);r.g.rotation.y=r.yaw}}
+function startMP(m){mp=true;myId=m.id;curW='mp';wname='MP: '+m.room;creative=m.mode=='c';flying=false;SO=m.seed;CH.clear();MOD.clear();WQ.length=0;SAP.length=0;coins=0;for(const k in CHEST)delete CHEST[k];for(const k in CNT)delete CNT[k];
+ for(const k in meshes){scene.remove(meshes[k]);meshes[k].geometry.dispose();delete meshes[k]}PORT=genPortals();inv.fill(null);ARM.fill(null);OFF[0]=null;hp=20;fd=20;spawn();T=m.time;
+ mpra=true;for(const e of m.edits)setb(e[0],e[1],e[2],e[3],1);mpra=false;m.players.forEach(addRP);
+ inGame=true;playing=true;$('ov').style.display='none';$('mp').style.display='none';ui();if(!touchMode)cv.requestPointerLock()}
+function mpResync(m){for(const id in RP)rmRP(id);m.players.forEach(addRP);T=m.time;mpra=true;for(const e of m.edits)setb(e[0],e[1],e[2],e[3],1);mpra=false;toast('Reconnected')}
+function mpOpen(first){const c=mpCfg;let w;try{w=new WebSocket(c.url)}catch(e){if(first)$('ms').textContent='Invalid address.';return}
+ let ok=false;w.onopen=()=>w.send(JSON.stringify({t:'join',name:c.name,room:c.room}));
+ w.onerror=()=>{if(first&&!ok)$('ms').textContent='Could not connect. Is the server running? Free hosts can take about a minute to wake up, so try again.'};
+ w.onclose=()=>{if(ws===w)ws=null;if(ok||mp){toast('Connection lost - reconnecting...');setTimeout(()=>mpOpen(false),2500)}else if(first&&!$('ms').textContent.startsWith('Could'))$('ms').textContent='Connection closed.'};
+ w.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(m.t=='welcome'&&!ok){ok=true;ws=w;if(first&&!mp)startMP(m);else mpResync(m)}else if(ok)mpMsg(m);else if(m.t=='error'&&first)$('ms').textContent=m.msg}}
+$('mpb').onclick=()=>{$('mm').style.display='none';$('mp').style.display='block';try{const v=JSON.parse(localStorage.getItem('bc_mp')||'{}');$('mu').value=v.u||'';$('mn').value=v.n||'';$('mr').value=v.r||''}catch(e){}};
+$('mbk').onclick=()=>{$('mp').style.display='none';$('mm').style.display='block'};
+$('mgo').onclick=()=>{const url=$('mu').value.trim(),name=($('mn').value.trim()||'Player').slice(0,16),room=($('mr').value.trim()||'main').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24)||'main';
+ if(!/^wss?:\/\//.test(url)){$('ms').textContent='Enter a ws:// or wss:// address.';return}
+ try{localStorage.setItem('bc_mp',JSON.stringify({u:url,n:name,r:room}))}catch(e){}
+ mpCfg={url,name,room};$('ms').textContent='Connecting...';mpOpen(true)};
+setInterval(()=>mpSend({t:'ping'}),20000);
+let newMode='s';
+const setMode=m=>{newMode=m;$('mS').style.background=m=='s'?'#2a7':'#355';$('mC').style.background=m=='c'?'#2a7':'#355';$('md').textContent=m=='s'?'Survival: hunger, mobs, coins earned by selling items, and permadeath (dying deletes the world).':'Creative: unlimited coins, no damage or hunger, blocks are not used up, and a Creative blocks button in the inventory that gives any block.'};
+$('mS').onclick=()=>setMode('s');$('mC').onclick=()=>setMode('c');
+$('nw').onclick=()=>{$('mm').style.display='none';$('cw').style.display='block';setMode('s')};
+$('cwb').onclick=()=>{$('cw').style.display='none';$('mm').style.display='block'};
+$('cwc').onclick=()=>{const n=$('wn').value.trim()||'World '+(ixr().length+1);$('cw').style.display='none';startWorld('w'+Date.now().toString(36),n,newMode)}; renderWL();
     function pause() {if (!inGame || dead) return; if (invOpen) open(0); playing = false; $('mm').style.display = 'none'; $('pm').style.display = 'block'; $('ov').style.display = 'flex'}
     $('rs').onclick = () => {$('ov').style.display = 'none'; playing = true; if (!touchMode) cv.requestPointerLock()}; $('sv').onclick = () => saveWorld(); $('sq').onclick = () => {if (saveWorld()) location.reload()};
     // ---- settings: keybinds & touch layout
-    const KN = {fwd: 'Move forward', back: 'Move backward', left: 'Move left', right: 'Move right', jump: 'Jump / swim up', sprint: 'Sprint', inv: 'Inventory', menu: 'Pause menu (Esc also works)', atk: 'Break / attack', use: 'Place / eat / use', fs:'Toggle fullscreen',shop:'Open shop'}, KD = {fwd: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', inv: 'KeyE', menu: 'KeyP', atk: 'Mouse0', use: 'Mouse2', fs:'KeyF',shop:'KeyB'};
+    const KN = {fwd: 'Move forward', back: 'Move backward', left: 'Move left', right: 'Move right', jump: 'Jump / swim up', sprint: 'Sprint', inv: 'Inventory', menu: 'Pause menu (Esc also works)', atk: 'Break / attack', use: 'Place / eat / use', fs:'Toggle fullscreen',shop:'Open shop',fly:'Toggle flying (creative)'}, KD = {fwd: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', sprint: 'ShiftLeft', inv: 'KeyE', menu: 'KeyP', atk: 'Mouse0', use: 'Mouse2', fs:'KeyF',shop:'KeyB',fly:'KeyV'};
     let KB = {...KD}, TL = {}, rb = null, ed = 0, sel = 'bL', dg = null, stFrom = 'mm';
     try {Object.assign(KB, JSON.parse(localStorage.getItem('bc_kb') || '{}')); TL = JSON.parse(localStorage.getItem('bc_tl') || '{}')} catch (e) { }
     const saveKB = () => {try {localStorage.setItem('bc_kb', JSON.stringify(KB))} catch (e) { } }, saveTL = () => {try {localStorage.setItem('bc_tl', JSON.stringify(TL))} catch (e) { } };
     const kname = c => c == 'Mouse0' ? 'Left click' : c == 'Mouse1' ? 'Middle click' : c == 'Mouse2' ? 'Right click' : c.replace(/^Key|^Digit/, '');
     function bindKey(c) {const a = rb.a; for (const o in KB) if (o != a && KB[o] == c) KB[o] = KB[a]; KB[a] = c; rb = null; saveKB(); renderKB()}
     function renderKB() {const l = $('kbl'); l.innerHTML = ''; for (const a in KN) {const r = document.createElement('div'); r.className = 'wr'; const s = document.createElement('span'); s.textContent = KN[a]; const b = document.createElement('button'); b.className = 'mb'; b.textContent = rb && rb.a == a ? 'Press key / click…' : kname(KB[a]); b.onclick = () => {rb = {a}; renderKB()}; r.append(s, b); l.append(r)} }
-    const BS = {joy: 120, bL: 62, bR: 62, bJ: 56, bI: 50, bM:50,bS:50}, NAMES = {joy: 'Joystick', bL: 'L (break/attack)', bR: 'R (place/use)', bJ: 'Jump', bI: 'Inventory', bM:'Menu',bS:'Shop'}, ORIG = {}; for (const id in BS) ORIG[id] = $(id).getAttribute('style') || '';
+    const BS = {joy: 120, bL: 62, bR: 62, bJ: 56, bI: 50, bM:50,bS:50,bD:50}, NAMES = {joy: 'Joystick', bL: 'L (break/attack)', bR: 'R (place/use)', bJ: 'Jump', bI: 'Inventory', bM:'Menu',bS:'Shop',bD:'Fly down'}, ORIG = {}; for (const id in BS) ORIG[id] = $(id).getAttribute('style') || '';
     function syncTouch() {document.body.classList.toggle('touch', !!ed || !!(TL.show ?? touchMode))}
     function applyTL() {for (const id in BS) {const e = $(id), c = TL[id] || {}, z = BS[id] * (c.s || 1); e.setAttribute('style', ORIG[id]); e.style.width = e.style.height = z + 'px'; e.style.opacity = c.o ?? 1; if (c.x != null) {e.style.left = (c.x * innerWidth - z / 2) + 'px'; e.style.top = (c.y * innerHeight - z / 2) + 'px'; e.style.right = e.style.bottom = 'auto'} } const k = $('knob'), kz = BS.joy * ((TL.joy || {}).s || 1) / 3; k.style.width = k.style.height = k.style.left = k.style.top = kz + 'px'}
     function updEB() {const c = TL[sel] || {}; $('es').textContent = 'Selected: ' + NAMES[sel] + ' — drag to move'; $('esz').value = c.s || 1; $('eop').value = c.o ?? 1}
@@ -760,15 +804,14 @@ $('one').onpointerdown=e=>{e.stopPropagation(); oneMode ^= 1; $('one').textConte
       const r = 3; for (let dx = -r; dx <= r; dx++)for (let dy = -r; dy <= r; dy++)for (let dz = -r; dz <= r; dz++) {if (dx * dx + dy * dy + dz * dz > r * r + 1) continue; const x = Math.floor(q.x) + dx, y = Math.floor(q.y + .7) + dy, z = Math.floor(q.z) + dz, b = get(x, y, z); if (b && b != 13 && !isW(b) && y > 0) setb(x, y, z, 0)}
       const d = Math.hypot(P.x - q.x, P.y + 1 - q.y, P.z - q.z); if (d < 6) hurt(Math.max(1, Math.round(16 * (1 - d / 6))))
     }
-    function hurt(n, raw) {
-      if (dead) return; if (!raw) n = Math.max(.5, n * (1 - reduc())); hp -= n; since = 0; if (hp <= 0) {
+    function hurt(n,raw){if(dead||creative)return; if (!raw) n = Math.max(.5, n * (1 - reduc())); hp -= n; since = 0; if (hp <= 0) {
         const t = OFF[0]; if (t && t.id == 28) {if (--t.n <= 0) OFF[0] = null; hp = 10; fd = Math.max(fd, 10); toast('✦ Totem of Revival saved you!'); ui(); return }
-        dead = true; playing = false; if (document.pointerLockElement) document.exitPointerLock(); toast('You died! This world has been deleted.'); delWorld(curW); setTimeout(() => location.reload(), 2500)
+        if(mp){toast('You died! Respawning with an empty inventory.');inv.fill(null);ARM.fill(null);OFF[0]=null;hp=20;fd=20;since=0;spawn();ui();return}dead=true;playing=false;if(document.pointerLockElement)document.exitPointerLock(); toast('You died! This world has been deleted.'); delWorld(curW); setTimeout(() => location.reload(), 2500)
       }
     }
     // ---- input
     const keys = {}; let breaking = false, jx = 0, jz = 0, jump = false, playing = false, bp = 0, bk = '', tgt = null, prv = null;
-    addEventListener('keydown', e => {if (rb) {e.preventDefault(); if (e.code == 'Escape') {rb = null; renderKB()} else bindKey(e.code); return } keys[e.code] = 1; if (!playing) return; if (e.code == KB.inv) open(invOpen ? 0 : 1); if (e.code == KB.menu) pause(); if (e.code == KB.atk) {breaking = true; attack()} if (e.code == KB.use) place(); if(e.code==KB.fs)fs();if(e.code==KB.shop){open(invOpen==5?0:5);if(invOpen==5)renderShop()} if (e.code >= 'Digit1' && e.code <= 'Digit9') {cur = +e.key - 1; ui()} }); addEventListener('keyup', e => {keys[e.code] = 0; if (e.code == KB.atk) breaking = false});
+    addEventListener('keydown', e => {if (rb) {e.preventDefault(); if (e.code == 'Escape') {rb = null; renderKB()} else bindKey(e.code); return } keys[e.code] = 1; if (!playing) return; if (e.code == KB.inv) open(invOpen ? 0 : 1); if (e.code == KB.menu) pause(); if (e.code == KB.atk) {breaking = true; attack()} if (e.code == KB.use) place(); if(e.code==KB.fs)fs();if(e.code==KB.jump&&!e.repeat)jumpPress();if(e.code==KB.fly&&creative){flying=!flying;toast(flying?'Flying on':'Flying off')}if(e.code==KB.shop){open(invOpen==5?0:5);if(invOpen==5)renderShop()} if (e.code >= 'Digit1' && e.code <= 'Digit9') {cur = +e.key - 1; ui()} }); addEventListener('keyup', e => {keys[e.code] = 0; if (e.code == KB.atk) breaking = false});
     addEventListener('wheel', e => {cur = (cur + (e.deltaY > 0 ? 1 : 8)) % 9; ui()});
     addEventListener('mousemove', e => {if (document.pointerLockElement == cv) {P.yaw -= e.movementX * .0022; P.pitch = Math.max(-1.55, Math.min(1.55, P.pitch - e.movementY * .0022))} });
     addEventListener('contextmenu', e => e.preventDefault());
@@ -780,7 +823,7 @@ $('one').onpointerdown=e=>{e.stopPropagation(); oneMode ^= 1; $('one').textConte
     const joy = $('joy'); let jid = null; function jm(e) {const r = joy.getBoundingClientRect(), hw = r.width / 2, mr = hw * .83; let dx = e.clientX - r.left - hw, dy = e.clientY - r.top - hw; const l = Math.hypot(dx, dy), m = Math.min(l, mr); if (l) dx *= m / l, dy *= m / l; jx = dx / mr; jz = dy / mr; $('knob').style.transform = 'translate(' + dx + 'px,' + dy + 'px)'}
     joy.onpointerdown = e => {jid = e.pointerId; joy.setPointerCapture(jid); jm(e)}; joy.onpointermove = e => {if (e.pointerId == jid) jm(e)}; joy.onpointerup = joy.onpointercancel = () => {jid = null; jx = jz = 0; $('knob').style.transform = ''};
     $('bL').onpointerdown = e => {e.preventDefault(); breaking = true; attack()}; $('bL').onpointerup = $('bL').onpointercancel = () => breaking = false;
-    $('bR').onpointerdown = e => {e.preventDefault(); place()}; $('bJ').onpointerdown = () => jump = true; $('bJ').onpointerup = () => jump = false; $('bI').onpointerdown = () => {if (playing) open(invOpen ? 0 : 1)}; $('bM').onpointerdown=()=>pause();$('bS').onpointerdown=()=>{if(playing){open(invOpen==5?0:5);if(invOpen==5)renderShop()}};
+    $('bR').onpointerdown = e => {e.preventDefault(); place()}; $('bJ').onpointerdown=()=>{jump=true;jumpPress()};$('bD').onpointerdown=()=>{dwn=true};$('bD').onpointerup=$('bD').onpointercancel=()=>{dwn=false}; $('bJ').onpointerup = () => jump = false; $('bI').onpointerdown = () => {if (playing) open(invOpen ? 0 : 1)}; $('bM').onpointerdown=()=>pause();$('bS').onpointerdown=()=>{if(playing){open(invOpen==5?0:5);if(invOpen==5)renderShop()}};
     function attack() {
       if (!playing || invOpen) return; const s = held(), t = s && IT[s.id], dmg = (t && t.tool == 'sword' ? [1, 4, 5, 6, 8][t.tier] : t && t.tool ? 2 : 1) * stat('d', 1);
       const dx = -Math.sin(P.yaw) * Math.cos(P.pitch), dy = Math.sin(P.pitch), dz = -Math.cos(P.yaw) * Math.cos(P.pitch);
@@ -796,8 +839,7 @@ $('one').onpointerdown=e=>{e.stopPropagation(); oneMode ^= 1; $('one').textConte
       if (tgt && get(tgt[0], tgt[1], tgt[2]) == 15) {fk = tgt.join(); FUR[fk] = FUR[fk] || {s: [null, null, null], burn: 0, prog: 0}; open(2);return}if(tgt&&get(tgt[0],tgt[1],tgt[2])==59){open(3);return}if(tgt&&get(tgt[0],tgt[1],tgt[2])==19){ck=tgt.join();CHEST[ck]=CHEST[ck]||Array(9).fill(null);open(4);return}
       if (!s) return; if (IT[s.id].arm != null) {const sl = IT[s.id].arm, o = ARM[sl]; ARM[sl] = s; inv[cur] = o; ui(); toast('Equipped ' + nm(s)); return } if(s.id==34){if(hp>=20){toast('Already at full health');return}hp=20;since=0;fd=Math.min(20,fd+4);s.n--;if(!s.n)inv[cur]=null;ui();toast('Golden Apple: fully healed!');return}if(FOOD[s.id]){if (fd < 20 || hp < 20) {fd = Math.min(20, fd + FOOD[s.id]); s.n--; if (!s.n) inv[cur] = null; ui()} return }
       if(!tgt||!prv||IT[s.id].tool||(s.id>=20&&s.id<50))return;if(s.id==16){const tb=get(tgt[0],tgt[1],tgt[2]);if((tb!=1&&tb!=2)||prv[1]!=tgt[1]+1){toast('Plant seeds on top of grass or dirt');return}SAP.push({x:prv[0],y:prv[1],z:prv[2],t:45+Math.random()*75})} const [x, y, z] = prv; if (y < 0 || y >= H || x < 0 || z < 0 || x >= W || z >= D) return;
-      const old = get(x, y, z); setb(x, y, z, s.id, 1); if (hit(P.x, P.y, P.z, .3, 1.8)) {setb(x, y, z, old, 1); return } s.n--; if (!s.n) inv[cur] = null; ui()
-    }
+      const old = get(x, y, z); setb(x, y, z, s.id, 1); if(hit(P.x,P.y,P.z,.3,1.8)){setb(x,y,z,old,1);return}if(s.id==14)wact(x,y,z);if(!creative){s.n--;if(!s.n)inv[cur]=null}ui()}
     function mine(dt) {
       if (!breaking || !tgt || !playing || invOpen) {bp = 0; bk = ''; $('bar').style.display = 'none'; return }
       const [x, y, z] = tgt, k = x + ',' + y + ',' + z; if (k != bk) {bk = k; bp = 0} const b = get(x, y, z), t = IT[b], s = held(), tl = s && IT[s.id], tier = tl && tl.tool == 'pick' ? tl.tier : 0;
@@ -809,23 +851,23 @@ $('one').onpointerdown=e=>{e.stopPropagation(); oneMode ^= 1; $('one').textConte
     function loop(now) {
       requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now;
       if (playing) {
-        T += dt; const ph = T % 1800;
+        T += dt; const ph=T%1200;
         const inW = wlv(get(Math.floor(P.x), Math.floor(P.y + .6), Math.floor(P.z))) > 0;
         if (!invOpen) {
-          const sp = (keys[KB.sprint] ? 5.8 : 4.3) * stat('m', 1) * (inW ? .6 : 1); let fx = (keys[KB.right] ? 1 : 0) - (keys[KB.left] ? 1 : 0) + jx, fz = (keys[KB.back] ? 1 : 0) - (keys[KB.fwd] ? 1 : 0) + jz; const l = Math.hypot(fx, fz); if (l > 1) fx /= l, fz /= l;
+          const sp=flying?9:(keys[KB.sprint]?5.8:4.3)*stat('m',1)*(inW?.6:1); let fx = (keys[KB.right] ? 1 : 0) - (keys[KB.left] ? 1 : 0) + jx, fz = (keys[KB.back] ? 1 : 0) - (keys[KB.fwd] ? 1 : 0) + jz; const l = Math.hypot(fx, fz); if (l > 1) fx /= l, fz /= l;
           const c = Math.cos(P.yaw), s = Math.sin(P.yaw); P.vx = (fx * c + fz * s) * sp; P.vz = (-fx * s + fz * c) * sp; if (keys[KB.jump] || jump) {if (inW) P.vy = 3.5; else if (P.g) {P.vy = 8.5; P.g = false} }
         } else {P.vx = P.vz = 0}
-        P.vy -= (inW ? 6 : 25) * dt; if (inW && P.vy < -3) P.vy = -3; const dx = P.vx * dt, dy = P.vy * dt, dz = P.vz * dt; let bl = false;
+        if(flying){P.vy=invOpen?0:((keys[KB.jump]||jump)?9:0)-((keys[KB.sprint]||dwn)?9:0);P.g=false}else{P.vy-=(inW?6:25)*dt;if(inW&&P.vy<-3)P.vy=-3} const dx = P.vx * dt, dy = P.vy * dt, dz = P.vz * dt; let bl = false;
         P.x += dx; if (hit(P.x, P.y, P.z, .3, 1.8)) {P.x -= dx; bl = true} P.z += dz; if (hit(P.x, P.y, P.z, .3, 1.8)) {P.z -= dz; bl = true}
-        if (inW && bl && (dx || dz)) P.vy = Math.max(P.vy, 10);
+        if(!flying&&inW&&bl&&(dx||dz)) P.vy = Math.max(P.vy, 10);
         P.y += dy; P.g = false; if (hit(P.x, P.y, P.z, .3, 1.8)) {P.y -= dy; if (P.vy < 0) {P.g = true; if (P.vy < -14) hurt(Math.floor((-P.vy - 14) * 1.2 + 1), 1)} P.vy = 0}
         if (P.y < -10) spawn();
-        since += dt; fd = Math.max(0, fd - dt * .01); if (fd <= 0) {if ((hs += dt) > 4) {hs = 0; hurt(1, 1)} } else if (since > 6 && hp < 20 && fd >= 10) {hp = Math.min(20, hp + 1); since = 4}
-        const b = ph < 1160 ? 1 : ph < 1200 ? 1 - .8 * (ph - 1160) / 40 : ph < 1760 ? .2 : .2 + .8 * (ph - 1760) / 40, k = (b - .2) / .8;
+        since += dt; fd=creative?20:Math.max(0,fd-dt*.01); if (fd <= 0) {if ((hs += dt) > 4) {hs = 0; hurt(1, 1)} } else if (since > 6 && hp < 20 && fd >= 10) {hp = Math.min(20, hp + 1); since = 4}
+        const b=ph<560?1:ph<600?1-.8*(ph-560)/40:ph<1160?.2:.2+.8*(ph-1160)/40, k = (b - .2) / .8;
         const sky = new THREE.Color(0x070a20).lerp(new THREE.Color(0x87ceeb), k); scene.background = sky; scene.fog.color = sky; mat.color.setScalar(.06 + .94 * b); const zk = .3 + .7 * b; for (const t in MC) MT[t].color.setRGB(MC[t][0] * zk, MC[t][1] * zk, MC[t][2] * zk);
-        const th = ph < 1200 ? ph / 1200 * Math.PI : Math.PI + (ph - 1200) / 600 * Math.PI, ex = Math.cos(th), ey = Math.sin(th);
+        const th=ph<600?ph/600*Math.PI:Math.PI+(ph-600)/600*Math.PI, ex = Math.cos(th), ey = Math.sin(th);
         sun.position.set(P.x + ex * 120, P.y + ey * 120, P.z); moon.position.set(P.x - ex * 120, P.y - ey * 120, P.z); sun.lookAt(P.x, P.y, P.z); moon.lookAt(P.x, P.y, P.z);
-        zt += dt; if (zt > 3) {zt = 0; const nh = M.filter(q => q.k != 'p').length; if (b < .5 && nh < 8) for (let j = 0; j < 3; j++)spawnM(hostile()); if (b > .9 && M.length - nh < 8) for (let j = 0; j < 6; j++)spawnM('p')}
+        zt += dt; if (zt > 3) {zt = 0; const nh = M.filter(q => q.k != 'p').length; if (b<.5&&nh<8&&!creative) for (let j = 0; j < 3; j++)spawnM(hostile()); if (b > .9 && M.length - nh < 8) for (let j = 0; j < 6; j++)spawnM('p')}
         if (b > .9 && (rt += dt) > .6) {rt = 0; const i = M.findIndex(q => q.k != 'p'); if (i >= 0) rmM(i)}
         for (let i = M.length - 1; i >= 0; i--) {
           const q = M[i], ddx = P.x - q.x, ddz = P.z - q.z, dd = Math.hypot(ddx, ddz) || 1, fx = ddx / dd, fz = ddz / dd; if (dd > 60) {rmM(i); continue}
@@ -848,16 +890,16 @@ $('one').onpointerdown=e=>{e.stopPropagation(); oneMode ^= 1; $('one').textConte
         const dx2 = -Math.sin(P.yaw) * Math.cos(P.pitch), dy2 = Math.sin(P.pitch), dz2 = -Math.cos(P.yaw) * Math.cos(P.pitch); tgt = prv = null; let pv = null;
         for (let t = 0; t < 5.5; t += .04) {const x = Math.floor(P.x + dx2 * t), y = Math.floor(P.y + 1.62 + dy2 * t), z = Math.floor(P.z + dz2 * t); if (sol(get(x, y, z)) && y >= 0 && x >= 0 && z >= 0 && x < W && z < D) {tgt = [x, y, z]; prv = pv; break} pv = [x, y, z]}
         if (tgt) {hl.visible = true; hl.position.set(tgt[0] + .5, tgt[1] + .5, tgt[2] + .5)} else hl.visible = false;
-        mine(dt);fur(dt);sapTick(dt); if (invOpen == 2 && (ft += dt) > .5) {ft = 0; ui()} if ((wt += dt) > .2) {wt = 0; wtick()} if ((as += dt) > 90) {as = 0; saveWorld(1)}
-        const rem = Math.ceil(ph < 1200 ? 1200 - ph : 1800 - ph); $('hud').innerHTML = (ph < 1200 ? '☀ Day' : '🌙 Night') + ' — ' + (ph < 1200 ? 'night' : 'dawn') + ' in ' + Math.floor(rem / 60) + ':' + String(rem % 60).padStart(2, '0') + ' · Day ' + (Math.floor(T / 1800) + 1) + '<br>X ' + (P.x | 0) + ' Y ' + (P.y | 0) + ' Z ' + (P.z | 0) + ' · '+wname+' · Coins: '+coins;
-        $('hpb').style.width = hp / 20 * 100 + '%'; $('hpt').textContent = '❤ ' + Math.ceil(hp) + '/20' + (defTotal() ? '  🛡' + defTotal() : ''); $('fdb').style.width = fd / 20 * 100 + '%'; $('fdt').textContent = '🍖 ' + Math.ceil(fd) + '/20'
+        mine(dt);fur(dt);sapTick(dt);mpTick(dt); if (invOpen == 2 && (ft += dt) > .5) {ft = 0; ui()} if ((wt += dt) > .2) {wt = 0; wtick()} if ((as += dt) > 90) {as = 0; saveWorld(1)}
+        const rem = Math.ceil(ph<600?600-ph:1200-ph); $('hud').innerHTML = (ph<600?'☀ Day':'🌙 Night')+' — '+(ph<600?'night':'dawn') + ' in ' + Math.floor(rem / 60) + ':' + String(rem % 60).padStart(2, '0') + ' · Day ' + (Math.floor(T/1200)+1) + '<br>X ' + (P.x | 0) + ' Y ' + (P.y | 0) + ' Z ' + (P.z | 0) + ' · '+wname+(creative?' [Creative]':'')+(mp?' · Players: '+(Object.keys(RP).length+1):'')+' · Coins: '+(creative?'∞':coins);
+        $('bD').style.visibility=flying?'visible':'hidden';$('hpb').style.width=hp/20*100+'%'; $('hpt').textContent = '❤ ' + Math.ceil(hp) + '/20' + (defTotal() ? '  🛡' + defTotal() : ''); $('fdb').style.width = fd / 20 * 100 + '%'; $('fdt').textContent = '🍖 ' + Math.ceil(fd) + '/20'
       }
       if (inGame) {
         let n = 0; for (const k of dq) {build(k); dq.delete(k); if (++n > 3) break}
         const pcx = P.x >> 4, pcz = P.z >> 4; n = 0; for (let r = 0; r <= RD && n < 2; r++)for (let a = -r; a <= r && n < 2; a++)for (let b = -r; b <= r && n < 2; b++) {if (Math.max(Math.abs(a), Math.abs(b)) != r) continue; const cx = pcx + a, cz = pcz + b; if (cx < 0 || cz < 0 || cx > MX || cz > MX) continue; const k = cx + ',' + cz; if (!meshes[k]) {build(k); n++} }
         if (++fr % 90 == 0) for (const k in meshes) {const [a, b] = k.split(',').map(Number); if (Math.max(Math.abs(a - pcx), Math.abs(b - pcz)) > RD + 2) {scene.remove(meshes[k]); meshes[k].geometry.dispose(); delete meshes[k]} }
       }
-      cam.position.set(P.x, P.y + 1.62, P.z); cam.rotation.set(P.pitch, P.yaw, 0);
+      rpTick(dt);cam.position.set(P.x,P.y+1.62,P.z); cam.rotation.set(P.pitch, P.yaw, 0);
       const w = innerWidth, hh = innerHeight; if (cv.width != w || cv.height != hh) {ren.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix()}
       ren.render(scene, cam)
     }
