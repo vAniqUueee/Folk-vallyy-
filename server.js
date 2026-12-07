@@ -13,7 +13,7 @@ const MODE = process.env.MODE === 'creative' ? 'c' : 's';
 const MAX_PLAYERS = +process.env.MAX_PLAYERS || 16;
 const FILE = process.env.DATA_FILE || 'worlds.json';
 const ADMIN_NAME = process.env.ADMIN_NAME || 'vAniqUueee';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'root';
 const W = 3200, D = 3200, H = 112;           // must match the game
 const MAX_DROPS = 500, DROP_TTL = 10 * 60 * 1000;
 
