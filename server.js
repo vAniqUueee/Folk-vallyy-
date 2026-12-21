@@ -30,7 +30,7 @@ const MODE = process.env.MODE === 'creative' ? 'c' : 's';
 const MAX_PLAYERS = +process.env.MAX_PLAYERS || 16;
 const FILE = process.env.DATA_FILE || 'worlds.json';
 const ADMIN_NAME = process.env.ADMIN_NAME || 'vAniqUueee';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'test';
 const PVP = String(process.env.PVP || 'on').toLowerCase() !== 'off';
 const PVP_REACH = +process.env.PVP_REACH || 7;
 const W = 64000, D = 64000, H = 112;          // must match the game
